@@ -1,25 +1,3 @@
-# ziee
-A base class to create clusters and abstract hardware for zigbee applications.  
-
-[![NPM](https://nodei.co/npm/ziee.png?downloads=true)](https://nodei.co/npm/ziee/)  
-
-[![Build Status](https://travis-ci.org/zigbeer/ziee.svg?branch=master)](https://travis-ci.org/zigbeer/ziee)
-[![npm](https://img.shields.io/npm/v/ziee.svg?maxAge=2592000)](https://www.npmjs.com/package/ziee)
-[![npm](https://img.shields.io/npm/l/ziee.svg?maxAge=2592000)](https://www.npmjs.com/package/ziee)
-
-<br />
-
-## Table of Contents
-
-1. [Overview](#Overview)  
-2. [Installation](#Installation)  
-3. [Initialization of Clusters](#Initialization)  
-4. [Access Clusters](#access)  
-5. [Dump Data](#dump)  
-5. [APIs](#APIs)  
-
-<br />
-
 <a name="Overview"></a>
 ## 1. Overview
 
