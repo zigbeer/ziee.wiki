@@ -225,24 +225,10 @@ ziee.dumpSync('lightingColorCtrl', 'cmds');
 <a name="APIs"></a>
 ## 6. APIs
 
-* [new Ziee()](#API_ziee)
-* [init()](#API_init)
-* [glue()](#API_glue)
-* [clusterList()](#API_clusterList)
-* [has()](#API_has)
-* [get()](#API_get)
-* [set()](#API_set)
-* [read()](#API_read)
-* [write()](#API_write)
-* [exec()](#API_exec)
-* [dump()](#API_dump)
-* [dumpSync()](#API_dumpSync)
-
-
-*************************************************
-## Ziee Class
+### Ziee Class
 Exposed by `require('ziee')`.  
 
+*************************************************
 <a name="API_ziee"></a>
 ### new Ziee()
 Create an instance of Ziee class. This document will use `ziee` to indicate this kind of instance. A `ziee` can hold many _Clusters_ in it.  
