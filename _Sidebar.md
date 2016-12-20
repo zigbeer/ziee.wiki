@@ -1,23 +1,18 @@
 **[1. Overview](#Overview)**  
 **[2. Installation](#Installation)**  
-**[3. APIs](#APIs)**  
-- [.getOid()](#API_getOid)
-- [.oidKey()](#API_oidKey)
-- [.oidNum()](#API_oidNum)
-- [.getRid()](#API_getRid)
-- [.ridKey()](#API_ridKey)
-- [.ridNum()](#API_ridNum)
-- [.getRspCode()](#API_getRspCode)
-- [.rspCodeKey()](#API_rspCodeKey)
-- [.rspCodeNum()](#API_rspCodeNum)
-- [.getCmd()](#API_getCmd)
-- [.cmdKey()](#API_cmdKey)
-- [.cmdNum()](#API_cmdNum)
-- [.createPath()](#API_createPath)
-- [.slashPath()](#API_slashPath)
-- [.dotPath()](#API_dotPath)
-- [.pathItems()](#API_pathItems)
-- [.buildPathValuePairs()](#API_buildPathValuePairs)
-- [.isGoodResponse()](#API_isGoodResponse)
-- [.getAccessCtrl()](#API_getAccessCtrl)
-- [.jsonify()](#API_jsonify)
+**[3. Initialize Clusters](#Initialization)**  
+**[4. Access Clusters](#access)**  
+**[5. Dump Data](#dump)**  
+**[6. APIs](#APIs)**  
+- [new Ziee()](#API_ziee)
+- [init()](#API_init)
+- [glue()](#API_glue)
+- [clusterList()](#API_clusterList)
+- [has()](#API_has)
+- [get()](#API_get)
+- [set()](#API_set)
+- [read()](#API_read)
+- [write()](#API_write)
+- [exec()](#API_exec)
+- [dump()](#API_dump)
+- [dumpSync()](#API_dumpSync)
