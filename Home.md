@@ -228,12 +228,14 @@ ziee.dumpSync('lightingColorCtrl', 'cmds');
 */
 ```
 
+<br />
 <a name="APIs"></a>
 ## 6. APIs
 
 ### Ziee Class
 Exposed by `require('ziee')`.  
 
+<br />
 *************************************************
 <a name="API_ziee"></a>
 ### new Ziee()
@@ -254,6 +256,7 @@ var Ziee = require('ziee');
 var ziee = new Ziee();
 ```
 
+<br />
 *************************************************
 <a name="API_init"></a>
 ### init(cid, sid, spec[, isZcl])
@@ -320,6 +323,7 @@ ziee.init('lightingColorCtrl', 'cmds', {
 });
 ```
 
+<br />
 *************************************************
 <a name="API_glue"></a>
 ### glue(zapp)
@@ -343,6 +347,7 @@ var zApp = {};  //  Your zigbee application, I take a mock object here as an exa
 ziee.glue(zApp);
 ```
 
+<br />
 *************************************************
 <a name="API_clusterList"></a>
 ### clusterList()
@@ -368,6 +373,7 @@ ziee.clusterList();
 */
 ```
 
+<br />
 *************************************************
 <a name="API_has"></a>
 ### has(cid[, sid[, rid]])
@@ -393,6 +399,7 @@ ziee.has('lightingColorCtrl', 'attrs', 'yyy');               // false
 ziee.has('lightingColorCtrl', 'acls', 'currentSaturation');  // true
 ```
 
+<br />
 *************************************************
 <a name="API_get"></a>
 ### get(cid, sid, rid)
@@ -420,6 +427,7 @@ ziee.get('lightingColorCtrl', 'acls', 'yyy');           // undefined
 ziee.get('lightingColorCtrl', 'cmds', 'moveToHue');     // { exec: function () { ... } }
 ```
 
+<br />
 *************************************************
 <a name="API_set"></a>
 ### set(cid, sid, rid, value)
@@ -448,6 +456,7 @@ ziee.set('lightingColorCtrl', 'cmds', 'stepColor', function (zapp, stepx, stepy,
 });
 ```
 
+<br />
 *************************************************
 <a name="API_read"></a>
 ### read(cid, attrId, callback)
@@ -488,6 +497,7 @@ ziee.read('lightingColorCtrl', 'xxxx', function (err, data) {
 });
 ```
 
+<br />
 *************************************************
 <a name="API_write"></a>
 ### write(cid, attrId, value, callback)
@@ -529,6 +539,7 @@ ziee.write('lightingColorCtrl', 'xxx', 18, function (err, data) {
 });
 ```
 
+<br />
 *************************************************
 <a name="API_exec"></a>
 ### exec(type, cid, cmdId, argObj, callback)
@@ -582,6 +593,7 @@ ziee.exec('cmd' ,'hvacThermostat', 'getWeeklySchedule', {
 });
 ```
 
+<br />
 *************************************************
 <a name="API_dump"></a>
 ### dump([cid[, sid],] callback)
@@ -650,6 +662,7 @@ ziee.dump('lightingColorCtrl', 'acls', function (err, data) {
 });
 ```
 
+<br />
 *************************************************
 <a name="API_dumpSync"></a>
 ### dumpSync([cid[, sid]])
