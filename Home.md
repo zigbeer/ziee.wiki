@@ -3,12 +3,13 @@
 
 **ziee** is a Class that helps you create _ZCL Clusters_ in your JavaScript applications. You can use **ziee** as the base class to abstract your hardware, sensor modules, or gadgets into plugins (node.js packages) for your users convenience.  
   
-
+<br />
 <a name="Installation"></a>
 ## 2. Installation
 
 > $ npm install ziee --save
 
+<br />
 <a name="Initialization"></a>
 ## 3. Initialization of Clusters: Step by step
 
@@ -96,11 +97,13 @@ Here is a quick example that will walk you through the steps of initializing a '
 
     - After glued, invoke ziee.init() again will throw you an error. Which means you have to init every thing before gluing ziee to zapp.
 
+<br />
 <a name="access"></a>
 ## 4. Access Clusters
 
 ziee provides you with `read()`, `write()`, `exec()`, `get()`, and `set()` methods to access the clusters. It is highly recommended to use asynchronous read/write methods to access the attributes, especially for those should be got from certain operations, i.e. reading from an ADC, writing to a PWM port.  
 
+<br />
 ### Asynchronous read/write/exec methods
 
 * read(): Asynchronously read the specified _**Attribute**_ value. 
@@ -126,6 +129,7 @@ ziee.exec('lightingColorCtrl', 'stepColor', { stepx: 6, stepy: 110, transtime: 2
 });
 ```
 
+<br />
 ### Synchronous getter and setter
 
 * get(): Synchronously get the specified _Resource_. This getter will return you the raw content of the specified _Resource_.
@@ -146,6 +150,7 @@ ziee.set('lightingColorCtrl', 'cmds', 'stepColor', function (zapp, stepx, stepy,
 });
 ```
 
+<br />
 <a name="dump"></a>
 ## 5. Dump Data
 
@@ -198,6 +203,7 @@ ziee.dump('lightingColorCtrl', 'acls', function (err, data) {
 });
 ```
 
+<br />
 ### Synchronous dump
 
 ```js
