@@ -3,14 +3,14 @@
 
 **ziee** is a Class that helps you create _ZCL Clusters_ in your JavaScript applications. You can use **ziee** as the base class to abstract your hardware, sensor modules, or gadgets into plugins (node.js packages) for your users convenience.  
   
-<br />
 <a name="Installation"></a>
+<br />
 ## 2. Installation
 
 > $ npm install ziee --save
 
-<br />
 <a name="Initialization"></a>
+<br />
 ## 3. Initialization of Clusters: Step by step
 
 Here is a quick example that will walk you through the steps of initializing a 'lightingColorCtrl' cluster.  
@@ -97,8 +97,8 @@ Here is a quick example that will walk you through the steps of initializing a '
 
     - After glued, invoke ziee.init() again will throw you an error. Which means you have to init every thing before gluing ziee to zapp.
 
-<br />
 <a name="access"></a>
+<br />
 ## 4. Access Clusters
 
 ziee provides you with `read()`, `write()`, `exec()`, `get()`, and `set()` methods to access the clusters. It is highly recommended to use asynchronous read/write methods to access the attributes, especially for those should be got from certain operations, i.e. reading from an ADC, writing to a PWM port.  
@@ -232,12 +232,13 @@ ziee.dumpSync('lightingColorCtrl', 'cmds');
 <a name="APIs"></a>
 ## 6. APIs
 
+<br />
 ### Ziee Class
 Exposed by `require('ziee')`.  
 
+<a name="API_ziee"></a>
 <br />
 *************************************************
-<a name="API_ziee"></a>
 ### new Ziee()
 Create an instance of Ziee class. This document will use `ziee` to indicate this kind of instance. A `ziee` can hold many _Clusters_ in it.  
 
@@ -256,9 +257,9 @@ var Ziee = require('ziee');
 var ziee = new Ziee();
 ```
 
+<a name="API_init"></a>
 <br />
 *************************************************
-<a name="API_init"></a>
 ### init(cid, sid, spec[, isZcl])
 Initialize your cluster and all its specs. Here, a `spec` is an object required by the corresponding init procedure.  
   
@@ -323,9 +324,9 @@ ziee.init('lightingColorCtrl', 'cmds', {
 });
 ```
 
+<a name="API_glue"></a>
 <br />
 *************************************************
-<a name="API_glue"></a>
 ### glue(zapp)
 Glue `ziee` to a zapp.  
   
@@ -347,9 +348,9 @@ var zApp = {};  //  Your zigbee application, I take a mock object here as an exa
 ziee.glue(zApp);
 ```
 
+<a name="API_clusterList"></a>
 <br />
 *************************************************
-<a name="API_clusterList"></a>
 ### clusterList()
 Export the input and out cluster lists within this ziee.  
   
@@ -373,9 +374,9 @@ ziee.clusterList();
 */
 ```
 
+<a name="API_has"></a>
 <br />
 *************************************************
-<a name="API_has"></a>
 ### has(cid[, sid[, rid]])
 To see if `ziee` has the specified _Cluster_, Cluster Spec_, or _Cluster Resource_.  
 
@@ -399,9 +400,9 @@ ziee.has('lightingColorCtrl', 'attrs', 'yyy');               // false
 ziee.has('lightingColorCtrl', 'acls', 'currentSaturation');  // true
 ```
 
+<a name="API_get"></a>
 <br />
 *************************************************
-<a name="API_get"></a>
 ### get(cid, sid, rid)
 Synchronously get the specified _Resource_.  
 
@@ -427,9 +428,9 @@ ziee.get('lightingColorCtrl', 'acls', 'yyy');           // undefined
 ziee.get('lightingColorCtrl', 'cmds', 'moveToHue');     // { exec: function () { ... } }
 ```
 
+<a name="API_set"></a>
 <br />
 *************************************************
-<a name="API_set"></a>
 ### set(cid, sid, rid, value)
 Synchronously set a value to the specified _Resource_.  
 
@@ -456,9 +457,9 @@ ziee.set('lightingColorCtrl', 'cmds', 'stepColor', function (zapp, stepx, stepy,
 });
 ```
 
+<a name="API_read"></a>
 <br />
 *************************************************
-<a name="API_read"></a>
 ### read(cid, attrId, callback)
 Asynchronously read the specified _Attribute_ value.  
 
@@ -497,9 +498,9 @@ ziee.read('lightingColorCtrl', 'xxxx', function (err, data) {
 });
 ```
 
+<a name="API_write"></a>
 <br />
 *************************************************
-<a name="API_write"></a>
 ### write(cid, attrId, value, callback)
 Asynchronously write a value to the specified _Attribute_.  
 
@@ -539,9 +540,9 @@ ziee.write('lightingColorCtrl', 'xxx', 18, function (err, data) {
 });
 ```
 
+<a name="API_exec"></a>
 <br />
 *************************************************
-<a name="API_exec"></a>
 ### exec(type, cid, cmdId, argObj, callback)
 Execute the specified _Command_. The executable _Command_ is a ZCL-defined functional procedure.  
   
@@ -593,9 +594,9 @@ ziee.exec('cmd' ,'hvacThermostat', 'getWeeklySchedule', {
 });
 ```
 
+<a name="API_dump"></a>
 <br />
 *************************************************
-<a name="API_dump"></a>
 ### dump([cid[, sid],] callback)
 Asynchronously dump data from `ziee`. This method uses the asynchronous `read()` under the hood.  
 
@@ -662,9 +663,9 @@ ziee.dump('lightingColorCtrl', 'acls', function (err, data) {
 });
 ```
 
+<a name="API_dumpSync"></a>
 <br />
 *************************************************
-<a name="API_dumpSync"></a>
 ### dumpSync([cid[, sid]])
 Synchronously dump data from `ziee`. This method uses the synchronous `get()` under the hood.  
 
