@@ -147,7 +147,8 @@ ziee.get('lightingColorCtrl', 'cmds', 'moveToHue');     // { exec: function () {
 ziee.set('lightingColorCtrl', 'dir', 'value', 0);
 ziee.set('lightingColorCtrl', 'attrs', 'currentHue', 6);
 ziee.set('lightingColorCtrl', 'acls', 'currentHue', 'W');
-ziee.set('lightingColorCtrl', 'cmds', 'stepColor', function (zapp, stepx, stepy, transtime, cb) {
+ziee.set('lightingColorCtrl', 'cmds', 'stepColor', function (zapp, argObj, cb) {
+    // argObj = { stepx, stepy, transtime }
     // ...
 });
 ```
