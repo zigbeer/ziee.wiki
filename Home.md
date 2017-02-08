@@ -309,13 +309,15 @@ ziee.init('lightingColorCtrl', 'acls', {
 });
 
 ziee.init('lightingColorCtrl', 'cmds', {
-    moveToHue: function (zapp, movemode, rate, cb) {
+    moveToHue: function (zapp, argObj, cb) {
+        // argObj = { movemode, rate }
         // ziee will pass zapp with 1st argument, and pass cb to the last argument to you
 
         // ... do something, then call the err-first callback
         cb(null, something);
     },
-    stepHue: function (zapp, stepmode, stepsize, transtime, cb) {
+    stepHue: function (zapp, argObj, cb) {
+        // argObj = { stepmode, stepsize, transtime }
         // ...
     },
     stepColor: {    // you can also wrap a command within an object by key 'exec'
@@ -455,7 +457,8 @@ Synchronously set a value to the specified _Resource_.
 ziee.set('lightingColorCtrl', 'dir', 'value', 0);
 ziee.set('lightingColorCtrl', 'attrs', 'currentHue', 6);
 ziee.set('lightingColorCtrl', 'acls', 'currentHue', 'W');
-ziee.set('lightingColorCtrl', 'cmds', 'stepColor', function (zapp, stepx, stepy, transtime, cb) {
+ziee.set('lightingColorCtrl', 'cmds', 'stepColor', function (zapp, argObj, cb) {
+    // argObj = { stepx, stepy, transtime }
     // ...
 });
 ```
