@@ -560,7 +560,7 @@ Execute the specified _Command_. The executable _Command_ is a ZCL-defined funct
 4. `argObj` (_Object_): The parameters required by the command.
 5. `callback` (_Function_): `function (err, data) { ... }`. Will be called when execution is performed or any error occurs, where `data` is your command should respond back.
   
-* To see what kind of data you should respond back upon receiving a command, please go to [ZCL Functional Command Reference Table](https://github.com/zigbeer/zcl-packet#32-zcl-functional-command-reference-table) for more information.
+* To see what kind of data you should respond back upon receiving a command, please go to [ZCL Functional Command Reference Table](https://github.com/zigbeer/zcl-packet/wiki/6.-Appendix#FuncCmdTbl) for more information.
     - For example, when you receive a **'getWeeklySchedule'** command, you should respond a **'getWeeklyScheduleRsp'** response to the requester.  
 * This table shows you what results may the callback receive:   
 
