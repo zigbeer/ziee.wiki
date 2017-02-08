@@ -73,11 +73,13 @@ Here is a quick example that will walk you through the steps of initializing a '
 
         ```js
         ziee.init('lightingColorCtrl', 'cmds', {
-            moveToHue: function (zapp, movemode, rate, cb) {
+            moveToHue: function (zapp, argObj, cb) {
+                // argObj = { movemode, rate }
                 // ... do something, then call the err-first callback
                 cb(null, something);
             },
-            stepHue: function (zapp, stepmode, stepsize, transtime, cb) {
+            stepHue: function (zapp, argObj, cb) {
+                // argObj = { stepmode, stepsize, transtime }
                 // ...
             },
             stepColor: {    // you can also wrap a command within an object by key 'exec'
