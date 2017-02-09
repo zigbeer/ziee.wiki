@@ -375,6 +375,7 @@ ziee.init('ssIasZone', 'cmdRsps', {     // Direction is s2c, thus it is 'cmdRsps
             'ssIasZone',
             'enrollRsp',
             { enrollrspcode: 0x00, zoneid : 6 },
+            { direction: 0 },
             function (err, rsp) {
                 // ...
             }
