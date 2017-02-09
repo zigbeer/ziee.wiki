@@ -82,11 +82,9 @@ Here is a quick example that will walk you through the steps of initializing a '
                 // argObj = { stepmode, stepsize, transtime }
                 // ...
             },
-            stepColor: {    // you can also wrap a command within an object by key 'exec'
-                exec: function (zapp, argObj, cb) {
-                    // argObj = { stepx, stepy, transtime }
-                    // ...
-                }
+            stepColor: function (zapp, argObj, cb) {
+                // argObj = { stepx, stepy, transtime }
+                // ...
             }
         });
         ```
@@ -320,11 +318,9 @@ ziee.init('lightingColorCtrl', 'cmds', {
         // argObj = { stepmode, stepsize, transtime }
         // ...
     },
-    stepColor: {    // you can also wrap a command within an object by key 'exec'
-        exec: function (zapp, argObj, cb) {
+    stepColor: function (zapp, argObj, cb) {
             // argObj = { stepx, stepy, transtime }
             // ...
-        }
     }
 });
 ```
