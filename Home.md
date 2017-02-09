@@ -277,6 +277,8 @@ Initialize your cluster and all its specs. Here, a `spec` is an object required 
 
 **Examples:** 
 
+* Initialize a `'lightingColorCtrl'` cluster 
+
 ```js
 ziee.init('lightingColorCtrl', 'dir', { value: 1 });
 
@@ -321,6 +323,63 @@ ziee.init('lightingColorCtrl', 'cmds', {
     stepColor: function (zapp, argObj, cb) {
             // argObj = { stepx, stepy, transtime }
             // ...
+    }
+});
+```
+
+* Initialize a `'ssIasZone'` cluster 
+
+```js
+// To implement a CIE application, please refer to ZigBee IAS Zone specification.
+// This example only shows how to init the cluster, and not implements the logistics.
+ziee.init('ssIasZone', 'dir', { value: 0 });
+ziee.init('ssIasZone', 'attrs', {
+    zoneState: 0x00,
+    zoneType: 0x00,
+    zoneStatus: 0x00,
+    iasCieAddr: '0x00124b0001ce4beb',
+    zoneId: 6
+});
+
+ziee.init('ssIasZone', 'acls', {
+    zoneState: 'R',
+    zoneType: 'R',
+    zoneStatus: 'R',
+    iasCieAddr: 'RW',
+    zoneId: 'R'
+});
+
+ziee.init('ssIasZone', 'cmds', {
+
+});     // No command
+
+ziee.init('ssIasZone', 'cmdRsps', {     // Direction is s2c, thus it is 'cmdRsps'
+    statusChangeNotification: function (zapp, data) {   
+        // data = { src, zonestatus, extendedstatus }
+        // , where data.src = { epId, ieeeAddr, nwkAddr } to denote the source endpoint
+        // ...
+    },
+    enrollReq: function (zapp, data) {
+        // data = { src, zonetype, manucode }
+        // , where data.src = { epId, ieeeAddr, nwkAddr } to denote the source endpoint
+
+        // CIE logistics: Implemented by developer
+
+        // Finally, for example, the implementer call enrollRsp to 
+        // response back to a IAS Zone peripheral
+        
+        /*
+        zapp.functional(
+            data.src.ieeeAddr,
+            data.src.epId,
+            'ssIasZone',
+            'enrollRsp',
+            { enrollrspcode: 0x00, zoneid : 6 },
+            function (err, rsp) {
+                // ...
+            }
+        );
+        */
     }
 });
 ```
